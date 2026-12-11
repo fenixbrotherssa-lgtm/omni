@@ -21,7 +21,13 @@
         </label>
         <button class="omni-btn omni-btn-primary" onclick="AtsModule.preview()"><i class="fas fa-magnifying-glass"></i> Vista previa</button>
         <button class="omni-btn omni-btn-ok" id="ats-gen-btn" style="display:none" onclick="AtsModule.generar()"><i class="fas fa-file-zipper"></i> Generar ATS</button>
+        <label class="ats-chk" title="Las ventas con comprobante electrónico ya las tiene el SRI y normalmente NO se reportan en el ATS. Márquelo solo si su contador lo pide.">
+            <input type="checkbox" id="ats-incluir-elec"> Incluir también las ventas con comprobante electrónico
+        </label>
     </div>
+    <p class="ats-nota">Las ventas emitidas con comprobante <b>electrónico</b> no se reportan en el ATS porque el SRI ya las tiene; por eso, si todo lo que vende es electrónico, el total de ventas sale en 0.00 (así lo acepta el SRI). El archivo se arma por RUC: si varias sedes comparten RUC, van en un solo ATS.</p>
+
+    <div id="ats-avisos" class="ats-avisos" style="display:none;"></div>
 
     <div id="ats-cards" class="omni-cards" style="display:none;"></div>
 
@@ -31,8 +37,8 @@
         <h4 class="ats-h">Ventas del período (agrupadas por cliente y tipo de comprobante)</h4>
         <div class="omni-tablewrap">
             <table class="omni-table">
-                <thead><tr><th>Cliente</th><th style="width:170px">Comprobante</th><th style="width:80px" class="num">N.º</th><th style="width:130px" class="num">Base gravada</th><th style="width:120px" class="num">IVA</th></tr></thead>
-                <tbody id="ats-ventas"><tr><td colspan="5" class="omni-empty">—</td></tr></tbody>
+                <thead><tr><th>Cliente</th><th style="width:170px">Comprobante</th><th style="width:70px" class="num">N.º</th><th style="width:110px" class="num">Base 0 %</th><th style="width:120px" class="num">Base gravada</th><th style="width:110px" class="num">No objeto / exento</th><th style="width:100px" class="num">IVA</th></tr></thead>
+                <tbody id="ats-ventas"><tr><td colspan="7" class="omni-empty">—</td></tr></tbody>
             </table>
         </div>
 
@@ -78,4 +84,8 @@
     .num { text-align:right; font-family:'Consolas',monospace; }
     .omni-empty { text-align:center; padding:22px; color:#a0aab8; }
     .ats-nodecl td { opacity:.5; }
+    .ats-chk { display:flex; align-items:center; gap:6px; font-size:.75rem; font-weight:700; color:#5a6b7d; padding-bottom:10px; cursor:pointer; }
+    .ats-nota { margin:-6px 0 14px; font-size:.72rem; color:#718096; max-width:900px; }
+    .ats-avisos { background:#fff7e6; border:1px solid #f5d08a; border-radius:12px; padding:12px 18px; margin-bottom:16px; font-size:.78rem; color:#8a5a00; }
+    .ats-avisos ul { margin:6px 0 0; padding-left:18px; }
 </style>
